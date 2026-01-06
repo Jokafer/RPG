@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RPG-Life Tracker — Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div>
+        <h1>RPG-Life Tracker</h1>
+        <p class="subtitle">Геймифицированный трекер целей, привычек и навыков</p>
+      </div>
+      <div class="user-chip" id="userChip">
+        <span class="user-name">Гость</span>
+        <span class="badge">Free</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="panel" id="authPanel">
+        <h2>Вход / Регистрация</h2>
+        <p class="muted">Доступ в демо-режим: создайте аккаунт или используйте готовый PRO.</p>
+        <form id="authForm">
+          <label>
+            Никнейм
+            <input type="text" name="nickname" placeholder="Введите ник" required />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" placeholder="email@example.com" required />
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" name="pro" />
+            Активировать PRO-подписку
+          </label>
+          <button type="submit" class="btn primary">Создать аккаунт</button>
+        </form>
+        <div class="divider"></div>
+        <button class="btn ghost" id="demoPro">Войти в PRO-аккаунт DemoHero</button>
+        <button class="btn ghost" id="demoFree">Войти в Free-аккаунт DemoNovice</button>
+      </aside>
+
+      <section class="panel" id="dashboard" hidden>
+        <nav class="tabs">
+          <button class="tab active" data-tab="overview">Главная</button>
+          <button class="tab" data-tab="skills">Навыки</button>
+          <button class="tab" data-tab="quests">Квесты</button>
+          <button class="tab" data-tab="history">История</button>
+          <button class="tab" data-tab="notes">Заметки</button>
+          <button class="tab" data-tab="settings">Настройки</button>
+          <button class="tab" data-tab="pro">PRO</button>
+        </nav>
+
+        <section class="tab-content active" id="overview">
+          <div class="grid">
+            <article class="card">
+              <h3>Персонаж</h3>
+              <p class="muted">Уровень персонажа</p>
+              <div class="level">
+                <span id="playerLevel">12</span>
+                <span class="badge" id="planBadge">PRO</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" id="playerXp" style="width: 64%"></div>
+              </div>
+              <p class="muted" id="playerXpLabel">6 400 / 10 000 XP</p>
+              <div class="actions">
+                <button class="btn small" data-xp="10">+10 XP</button>
+                <button class="btn small" data-xp="50">+50 XP</button>
+                <button class="btn small" data-xp="200">+200 XP</button>
+                <button class="btn small" data-xp="500">+500 XP</button>
+              </div>
+            </article>
+
+            <article class="card">
+              <h3>Сводка задач</h3>
+              <p class="muted">Сегодня в плане</p>
+              <ul class="list" id="overviewTasks"></ul>
+            </article>
+
+            <article class="card lootbox-card">
+              <h3>Лутбокс</h3>
+              <div class="lootbox-queues">
+                <div class="lootbox-queue">
+                  <div>
+                    <strong>Дейлики</strong>
+                    <span class="muted">3 / 3</span>
+                  </div>
+                  <div class="lootbox-actions">
+                    <span class="lootbox-status">Уже открыт сегодня</span>
+                    <button class="btn icon">⚙️</button>
+                  </div>
+                </div>
+                <div class="lootbox-queue">
+                  <div>
+                    <strong>Краткие цели</strong>
+                    <span class="muted">3 / 3</span>
+                  </div>
+                  <div class="lootbox-actions">
+                    <span class="lootbox-status">Уже открыт сегодня</span>
+                    <button class="btn icon">⚙️</button>
+                  </div>
+                </div>
+                <div class="lootbox-queue">
+                  <div>
+                    <strong>Средние цели</strong>
+                    <span class="muted">3 / 3</span>
+                  </div>
+                  <div class="lootbox-actions">
+                    <span class="lootbox-status">Уже открыт сегодня</span>
+                    <button class="btn icon">⚙️</button>
+                  </div>
+                </div>
+              </div>
+              <div class="lootbox-carousel" id="lootBox">
+                <span class="lootbox-track"></span>
+                <div class="lootbox-items">
+                  <div class="lootbox-item">
+                    <div class="lootbox-icon">★</div>
+                    <p>Энергетик</p>
+                  </div>
+                  <div class="lootbox-item">
+                    <div class="lootbox-icon">🥈</div>
+                    <p>Лимонад</p>
+                  </div>
+                  <div class="lootbox-item">
+                    <div class="lootbox-icon">🏅</div>
+                    <p>Мороженка</p>
+                  </div>
+                  <div class="lootbox-item">
+                    <div class="lootbox-icon">💎</div>
+                    <p>Автоматы</p>
+                  </div>
+                  <div class="lootbox-item">
+                    <div class="lootbox-icon">🏆</div>
+                    <p>Картина</p>
+                  </div>
+                  <div class="lootbox-item">
+                    <div class="lootbox-icon">🕰️</div>
+                    <p>Часы</p>
+                  </div>
+                  <div class="lootbox-item">
+                    <div class="lootbox-icon">★</div>
+                    <p>Энергетик</p>
+                  </div>
+                  <div class="lootbox-item">
+                    <div class="lootbox-icon">🥈</div>
+                    <p>Лимонад</p>
+                  </div>
+                  <div class="lootbox-item">
+                    <div class="lootbox-icon">🏅</div>
+                    <p>Мороженка</p>
+                  </div>
+                </div>
+              </div>
+              <div class="lootbox-footer">
+                <div class="lootbox-left">
+                  <span class="loot-count" id="lootCount">3</span>
+                  <span class="muted">лутбокса доступно сегодня</span>
+                </div>
+                <button class="btn primary lootbox-open">Открыть</button>
+              </div>
+              <p class="muted" id="lootHint">Доступно только для PRO.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="tab-content" id="skills">
+          <div class="skills-header">
+            <h3>Навыки персонажа</h3>
+            <button class="btn primary">+ Новый навык</button>
+          </div>
+          <div class="skills-list" id="skillsList"></div>
+        </section>
+
+        <section class="tab-content" id="quests">
+          <h3>Квесты и цели</h3>
+          <div class="quest-groups" id="questGroups"></div>
+        </section>
+
+        <section class="tab-content" id="history">
+          <h3>Полная история персонажа</h3>
+          <ul class="timeline" id="historyList"></ul>
+        </section>
+
+        <section class="tab-content" id="notes">
+          <h3>Заметки по навыкам</h3>
+          <div class="notes" id="notesList"></div>
+        </section>
+
+        <section class="tab-content" id="settings">
+          <h3>Настройки</h3>
+          <div class="settings-grid">
+            <div class="setting">
+              <h4>Обновление повторяющихся целей</h4>
+              <p class="muted">Сброс ежедневных задач</p>
+              <select>
+                <option>03:00</option>
+                <option>00:00</option>
+                <option>06:00</option>
+              </select>
+            </div>
+            <div class="setting">
+              <h4>Тема оформления</h4>
+              <p class="muted">Светлая / тёмная</p>
+              <div class="toggle">
+                <button class="btn small" id="themeLight">Светлая</button>
+                <button class="btn small" id="themeDark">Тёмная</button>
+              </div>
+            </div>
+            <div class="setting">
+              <h4>Интеграция с Telegram</h4>
+              <p class="muted">Подтверждение задач и восстановление пароля</p>
+              <button class="btn">Подключить</button>
+            </div>
+            <div class="setting danger">
+              <h4>Удалить аккаунт</h4>
+              <p class="muted">Действие необратимо</p>
+              <button class="btn danger">Удалить аккаунт</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-content" id="pro">
+          <h3>Подписка PRO</h3>
+          <div class="pro-grid">
+            <div class="card">
+              <h4>Free</h4>
+              <ul>
+                <li>До 10 навыков</li>
+                <li>4 типа целей</li>
+                <li>Повышение уровней навыка и персонажа</li>
+                <li>Сводка задач</li>
+              </ul>
+            </div>
+            <div class="card pro">
+              <h4>PRO</h4>
+              <ul>
+                <li>Неограниченное количество навыков</li>
+                <li>Лутбоксы и раздел наград</li>
+                <li>Streak и ранги C → S</li>
+                <li>Шаблоны задач и системные цели</li>
+                <li>Кастомизация профиля и гильдии</li>
+              </ul>
+              <button class="btn primary">Оформить PRO — 15$ / месяц</button>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
